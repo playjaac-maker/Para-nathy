@@ -1,0 +1,186 @@
+/* =========================================
+   CONFIGURACIÓN GENERAL
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fdfaf9; /* Un tono crema muy suave */
+    color: #4a4a4a;
+    line-height: 1.6;
+}
+
+/* =========================================
+   PORTADA (HERO)
+   ========================================= */
+.hero {
+    /* Aumentamos un poco la opacidad del degradado (de 0.3 a 0.5) para que el fondo sea más oscuro */
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                url('portada.jpg') no-repeat center center/cover;
+    height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+/* Resaltar el título principal */
+.hero-content h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4.5rem;
+    margin-bottom: 10px;
+    /* Sombra negra difuminada para que la letra blanca "flote" */
+    text-shadow: 0px 4px 15px rgba(0, 0, 0, 0.8), 2px 2px 4px rgba(0, 0, 0, 1);
+}
+
+/* Resaltar el texto de abajo */
+.hero-content p {
+    font-size: 1.4rem;
+    font-weight: 400;
+    /* Sombra un poco más suave pero efectiva */
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.9);
+}
+/* =========================================
+   SECCIÓN DEL CONTADOR
+   ========================================= */
+.contador-section {
+    background-color: #f5e6e8;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.reloj {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #b54a54;
+    margin-top: 20px;
+    background: white;
+    display: inline-block;
+    padding: 15px 30px;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(181, 74, 84, 0.2);
+    border: 2px solid #f0d0d4;
+}
+
+/* =========================================
+   SECCIÓN HISTORIA
+   ========================================= */
+section {
+    padding: 60px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #d16b75;
+    margin-bottom: 25px;
+}
+
+.historia-texto {
+    font-size: 1.15rem;
+    max-width: 750px;
+    margin: 0 auto;
+    color: #555;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+}
+
+/* =========================================
+   GALERÍA ESTILO POLAROID
+   ========================================= */
+.grid-galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+    padding: 20px;
+}
+
+.tarjeta-foto {
+    background: white;
+    padding: 15px 15px 45px 15px; /* Espacio extra abajo para el estilo Polaroid */
+    border-radius: 3px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: all 0.4s ease;
+    border: 1px solid #f0f0f0;
+}
+
+.tarjeta-foto img {
+    width: 100%;
+    height: 400px; /* Altura ideal */
+    object-fit: cover;
+    border: 1px solid #eee;
+    display: block;
+}
+
+.tarjeta-foto p {
+    margin-top: 25px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    color: #444;
+}
+
+/* Efecto interactivo en las fotos */
+.tarjeta-foto:hover {
+    transform: translateY(-10px) rotate(-2deg); /* Se levanta e inclina un poco */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+/* =========================================
+   PIE DE PÁGINA
+   ========================================= */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 50px;
+    font-size: 1rem;
+}
+
+/* =========================================
+   ADAPTACIÓN PARA CELULARES
+   ========================================= */
+@media (max-width: 600px) {
+    .hero-content h1 { font-size: 2.8rem; }
+    .reloj { font-size: 1.2rem; padding: 10px 20px; }
+    .tarjeta-foto img { height: 350px; }
+}
+
+/* Estado inicial: invisible y movido hacia abajo */
+.revelar {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+/* Estado activo: cuando el elemento entra en pantalla */
+.revelar.activo {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.corazon-animado {
+    position: fixed;
+    top: -1vh;
+    font-size: 1.5rem;
+    color: rgba(181, 74, 84, 0.4); /* Rojo suave transparente */
+    z-index: -1; /* Para que estén detrás del texto */
+    user-select: none;
+    animation: caer linear forwards;
+}
+
+@keyframes caer {
+    to { transform: translateY(105vh); }
+}
+

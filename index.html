@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Negra 💖</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Para mi Negra 💖</h1>
+            <p>Cada momento a tu lado, Nathaly, es mi favorito</p>
+        </div>
+    </header>
+
+    <section class="contador-section revelar">
+        <h2>El tiempo que llevo amándote</h2>
+        <div class="contador-container">
+            <p>Nuestra historia comenzó un 14 de febrero del 2020</p>
+            <div id="reloj" class="reloj">Calculando cada segundo...</div>
+        </div>
+    </section>
+
+    <section class="historia revelar">
+        <h2>Algo para ti</h2>
+        <div class="historia-texto">
+            <p>En Japón, existe la leyenda del <strong>Hilo Rojo del Destino</strong>. Un hilo invisible que une a las personas destinadas. No importa el tiempo ni la distancia, el hilo se puede estirar, pero nunca romper. Tú eres mi hilo rojo, Nathaly.</p>
+            
+            <hr style="border: 0; height: 1px; background: #eee; margin: 20px 0;">
+            <p id="frase-amor" style="font-style: italic; color: #b54a54; font-weight: 600; min-height: 24px;"></p>
+
+            <div style="margin-top: 30px;">
+                <button id="btn-video" class="boton-secreto" onclick="revelarVideo()">¡Presióname! ✨</button>
+            </div>
+
+            <div id="contenedor-video" style="display: none; margin-top: 30px; opacity: 0; transition: opacity 1s ease;">
+                <h3 style="font-family: 'Dancing Script', cursive; color: #d16b75; margin-bottom: 20px; font-size: 2rem;">Un pequeño recuerdo...</h3>
+                <video id="miVideo" width="100%" style="max-width: 600px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);" controls>
+                    <source src="video_momentos.mp4" type="video/mp4">
+                    Tu navegador no soporta videos.
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <section class="galeria revelar">
+        <h2>Que cada dia sea mejor para ti, ya que te mereces mucho en un mundo que ofrece poco</h2>
+        <div class="grid-galeria">
+            <div class="tarjeta-foto">
+                <img src="foto1.jpeg" alt="Nosotros">
+                <p>En este universo existen miles de galaxias, te aseguro que en todas siempre seras mi favorita🤍</p>
+            </div>
+            <div class="tarjeta-foto">
+                <img src="foto2.jpeg" alt="La más hermosa">
+                <p>La más hermosa del mundo sin dudarlo ✨</p>
+            </div>
+            <div class="tarjeta-foto">
+                <img src="foto3.jpeg" alt="Momentos dulces">
+                <p>No importa cuanto tiempo pase, estar a tu lado es lo mejor en mi vida👩🏻‍❤️‍👨🏻</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Hecho con todo mi ❤️ para ti mi Patucha | 2026</p>
+    </footer>
+
+    <script>
+        // 1. Lógica del Reloj
+        function actualizarContador() {
+            const fechaInicio = new Date(2020, 1, 14, 0, 0, 0); 
+            const ahora = new Date();
+            const diferencia = ahora - fechaInicio;
+            const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+            document.getElementById('reloj').innerHTML = `${dias} días, ${horas}h ${minutos}m ${segundos}s`;
+        }
+        setInterval(actualizarContador, 1000);
+        actualizarContador();
+
+        // 2. Lógica de la Animación (Scroll Reveal)
+        function scrollReveal() {
+            var revelaciones = document.querySelectorAll(".revelar");
+            for (var i = 0; i < revelaciones.length; i++) {
+                var alturaVentana = window.innerHeight;
+                var distanciaTop = revelaciones[i].getBoundingClientRect().top;
+                if (distanciaTop < alturaVentana - 150) {
+                    revelaciones[i].classList.add("activo");
+                }
+            }
+        }
+        window.addEventListener("scroll", scrollReveal);
+        scrollReveal();
+
+        // 3. Lógica de Frases Aleatorias
+        const frasesAmor = [
+            "Eres mi lugar favorito en el mundo. 🤍",
+            "Gracias por ser mi compañera de vida. ✨",
+            "Te elegiría a ti mil veces más. 🌹",
+            "Nuestra historia es mi libro favorito. 📖",
+            "Cada segundo a tu lado vale una vida entera. ❤️",
+            "Eres la casualidad más bonita que me pasó. 🥰",
+            "Tu sonrisa es mi parte favorita del día. 😊"
+        ];
+        function mostrarFraseAleatoria() {
+            const elementoFrase = document.getElementById('frase-amor');
+            const fraseElegida = frasesAmor[Math.floor(Math.random() * frasesAmor.length)];
+            elementoFrase.innerText = fraseElegida;
+        }
+        mostrarFraseAleatoria();
+
+        // 4. NUEVO: Lógica para Revelar el Video
+        function revelarVideo() {
+            const contenedor = document.getElementById('contenedor-video');
+            const boton = document.getElementById('btn-video');
+            
+            contenedor.style.display = 'block';
+            setTimeout(() => {
+                contenedor.style.opacity = '1';
+                contenedor.scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+            
+            boton.style.display = 'none'; // El botón desaparece al usarse
+        }
+    </script>
+
+    <div id="corazones-fondo"></div>
+
+    <script>
+        // Lógica de Corazones
+        function crearCorazon() {
+            const corazon = document.createElement('div');
+            corazon.classList.add('corazon-animado');
+            corazon.style.left = Math.random() * 100 + "vw";
+            corazon.style.animationDuration = Math.random() * 2 + 3 + "s";
+            corazon.innerText = '❤';
+            document.getElementById('corazones-fondo').appendChild(corazon);
+            
+            setTimeout(() => { corazon.remove(); }, 5000);
+        }
+        setInterval(crearCorazon, 300);
+    </script>
+
+</body>
+</html>
